@@ -3,21 +3,15 @@ import urllib.error
 import ssl
 
 def deep_firewall_audit(target_url="https://github.com"):
-    """
-    Performs an advanced forensic audit of a target domain's response headers.
-    Maps out explicit corporate WAF fingerprints and defensive security policies.
-    """
     print(f"[*] Initializing Deep Forensic Boundary Audit on: {target_url}")
     print("=" * 75)
 
-    # Standard browser-mimicking headers to pass initial edge verification checks
     request_headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Threat-Intelligence-Auditor/2.0',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'en-US,en;q=0.5'
     }
 
-    # Create a secure SSL context that ignores local certificate mismatches during testing
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
@@ -124,5 +118,4 @@ def deep_firewall_audit(target_url="https://github.com"):
         print(f"[ERROR]: Network layer connection timeout or resolution failure: {error.reason}")
 
 if __name__ == "__main__":
-    # Test on GitHub as your baseline target
     deep_firewall_audit("https://github.com")
